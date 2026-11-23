@@ -1,6 +1,8 @@
 pub mod access;
 pub mod brands;
 pub mod collections;
+pub mod coupon_usages;
+pub mod coupons;
 pub mod customer_addresses;
 pub mod customers;
 pub mod domain_routes;

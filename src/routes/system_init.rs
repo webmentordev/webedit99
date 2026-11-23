@@ -3,6 +3,8 @@ use crate::middleware::require_auth;
 
 use crate::system::brands::*;
 use crate::system::collections::*;
+use crate::system::coupon_usages::*;
+use crate::system::coupons::*;
 use crate::system::customer_addresses::*;
 use crate::system::customers::*;
 use crate::system::domain_routes::*;
@@ -29,6 +31,8 @@ pub async fn init_system_routes(state: AppState) -> Result<Router> {
         .route("/{id}/verify-domain", post(verify_domain_handler))
         .route("/{id}/products", get(list_products).post(create_product))
         .route("/{id}/brands", get(list_brands).post(create_brand))
+        .route("/{id}/coupons", get(list_coupons).post(create_coupon))
+        .route("/{id}/coupon-usages", get(list_coupon_usages))
         .route(
             "/{id}/collections",
             get(list_collections).post(create_collection),
