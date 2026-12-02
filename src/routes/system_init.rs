@@ -7,6 +7,7 @@ use crate::system::coupon_usages::*;
 use crate::system::coupons::*;
 use crate::system::customer_addresses::*;
 use crate::system::customers::*;
+use crate::system::digital_files::*;
 use crate::system::domain_routes::*;
 use crate::system::product_extra_fees::*;
 use crate::system::product_specifications::*;
@@ -33,6 +34,10 @@ pub async fn init_system_routes(state: AppState) -> Result<Router> {
         .route("/{id}/brands", get(list_brands).post(create_brand))
         .route("/{id}/coupons", get(list_coupons).post(create_coupon))
         .route("/{id}/coupon-usages", get(list_coupon_usages))
+        .route(
+            "/{id}/digital-files",
+            get(list_digital_files).post(create_digital_file),
+        )
         .route(
             "/{id}/collections",
             get(list_collections).post(create_collection),

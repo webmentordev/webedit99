@@ -5,6 +5,7 @@ pub mod coupon_usages;
 pub mod coupons;
 pub mod customer_addresses;
 pub mod customers;
+pub mod digital_files;
 pub mod domain_routes;
 pub mod product_extra_fees;
 pub mod product_specifications;
